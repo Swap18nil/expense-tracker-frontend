@@ -1,0 +1,23 @@
+<form (ngSubmit)="register()" class="register-form" #registerForm="ngForm" novalidate>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Username</mat-label>
+    <input matInput [(ngModel)]="user.userName" name="username" required autocomplete="username" />
+  </mat-form-field>
+
+<mat-form-field appearance="outline" class="full-width">
+    <mat-label>email</mat-label>
+    <input matInput [(ngModel)]="user.email" name="email" required autocomplete="email" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" [(ngModel)]="user.password" name="password" required autocomplete="new-password" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid" class="full-width">
+    Register
+  </button>
+
+  <div *ngIf="success" class="success-message">{{ success }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+</form>

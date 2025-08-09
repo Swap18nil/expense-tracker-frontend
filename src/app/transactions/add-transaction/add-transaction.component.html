@@ -1,0 +1,30 @@
+<mat-card>
+  <h2>Add Expense</h2>
+  <form (ngSubmit)="saveTransaction()" #txForm="ngForm">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" name="date" [(ngModel)]="transaction.date" required>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <input matInput placeholder="Enter expense description" name="note" [(ngModel)]="transaction.note" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <input matInput placeholder="Enter expense category" name="category" [(ngModel)]="transaction.category" required>
+    </mat-form-field>
+
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Amount</mat-label>
+      <input matInput type="number" placeholder="Amount" name="amount" [(ngModel)]="transaction.amount" required>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="txForm.invalid">{{submitButton}}</button>
+  </form>
+</mat-card>

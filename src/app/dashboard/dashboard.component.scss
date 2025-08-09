@@ -1,0 +1,86 @@
+
+
+.dashboard-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+
+  .chart-container {
+    margin-bottom: 2rem;
+  }
+
+  .transactions-card {
+    padding: 1rem 1.5rem;
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #1976d2;
+      font-weight: 700;
+    }
+
+    mat-list-item {
+        height: fit-content;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 0.75rem 0;
+
+      .tx-desc {
+        flex: 2;
+      }
+      .tx-date {
+        flex: 1.5;
+        color: #666;
+      }
+      .tx-amount {
+        flex: 1;
+        text-align: right;
+        font-weight: 600;
+      }
+    }
+
+    .no-transactions {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 0.5rem;
+
+    .transactions-card mat-list-item {
+      flex-wrap: wrap;
+
+      .tx-desc,
+      .tx-date,
+      .tx-amount {
+        flex: 100%;
+        text-align: left;
+        margin-bottom: 0.3rem;
+      }
+    }
+  }
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 0.5rem;
+
+    .transactions-card mat-list-item {
+      flex-wrap: wrap;
+
+      .tx-desc, .tx-date, .tx-amount {
+        flex: 100%;
+        text-align: left;
+        margin-bottom: 0.3rem;
+      }
+    }
+  }
+}
+
